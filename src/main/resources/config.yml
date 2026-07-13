@@ -1,0 +1,15 @@
+economy:
+  symbol: '$'
+  singular: 'Coin'
+  plural: 'Coins'
+  starting-balance: 500.0
+  maximum-balance: 1000000000.0
+  minimum-payment: 1.0
+  payment-tax-percent: 2.0
+
+points:
+  symbol: '✦'
+  starting-balance: 0
+  maximum-balance: 1000000000
+
+leaderboard-size: 10

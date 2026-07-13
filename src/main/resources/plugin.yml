@@ -1,0 +1,44 @@
+name: ZyreEconomy
+version: '${project.version}'
+main: fun.zyremc.economy.ZyreEconomyPlugin
+api-version: '1.21'
+author: N7on
+description: Vault-compatible money and points economy for ZyreMC.
+depend: [Vault]
+
+commands:
+  money:
+    aliases: [bal, balance]
+    usage: /money [player]
+  pay:
+    usage: /pay <player> <amount>
+  baltop:
+    aliases: [moneytop]
+    usage: /baltop
+  eco:
+    aliases: [economy]
+    usage: /eco <give|take|set|reset|reload> <player> [amount]
+  points:
+    aliases: [point, pts]
+    usage: /points [player]
+  pointadmin:
+    aliases: [pointsadmin, padmin]
+    usage: /pointadmin <give|take|set|reset> <player> [amount]
+
+permissions:
+  zyreeconomy.money:
+    default: true
+  zyreeconomy.money.others:
+    default: op
+  zyreeconomy.pay:
+    default: true
+  zyreeconomy.baltop:
+    default: true
+  zyreeconomy.admin:
+    default: op
+  zyreeconomy.points:
+    default: true
+  zyreeconomy.points.others:
+    default: op
+  zyreeconomy.points.admin:
+    default: op
