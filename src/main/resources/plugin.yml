@@ -1,44 +1,49 @@
-name: ZyreEconomy
+name: AsterEconomy
 version: '${project.version}'
-main: fun.zyremc.economy.ZyreEconomyPlugin
-api-version: '1.21'
+main: io.github.n7onx.astereconomy.AsterEconomy
+description: ${project.description}
 author: N7on
-description: Vault-compatible money and points economy for ZyreMC.
+api-version: '26.4'
 depend: [Vault]
-
+softdepend: [PlaceholderAPI]
 commands:
   money:
     aliases: [bal, balance]
-    usage: /money [player]
+    description: See a balance
+    permission: astereconomy.money
   pay:
-    usage: /pay <player> <amount>
+    description: Pay a player
+    permission: astereconomy.pay
+  paytoggle:
+    description: Turn incoming payments on or off
+    permission: astereconomy.pay
   baltop:
     aliases: [moneytop]
-    usage: /baltop
+    description: See the richest players
+    permission: astereconomy.baltop
   eco:
     aliases: [economy]
-    usage: /eco <give|take|set|reset|reload> <player> [amount]
+    description: Change balances
+    permission: astereconomy.admin
   points:
     aliases: [point, pts]
-    usage: /points [player]
+    description: See points
+    permission: astereconomy.points
   pointadmin:
     aliases: [pointsadmin, padmin]
-    usage: /pointadmin <give|take|set|reset> <player> [amount]
-
+    description: Change points
+    permission: astereconomy.points.admin
 permissions:
-  zyreeconomy.money:
-    default: true
-  zyreeconomy.money.others:
-    default: op
-  zyreeconomy.pay:
-    default: true
-  zyreeconomy.baltop:
-    default: true
-  zyreeconomy.admin:
-    default: op
-  zyreeconomy.points:
-    default: true
-  zyreeconomy.points.others:
-    default: op
-  zyreeconomy.points.admin:
-    default: op
+  astereconomy.money: {default: true}
+  astereconomy.money.others: {default: op}
+  astereconomy.pay: {default: true}
+  astereconomy.baltop: {default: true}
+  astereconomy.admin: {default: op}
+  astereconomy.points: {default: true}
+  astereconomy.points.others: {default: op}
+  astereconomy.points.admin: {default: op}
+  # Permissions from before the rename keep working.
+  zyreeconomy.money.others: {default: false, children: {astereconomy.money.others: true}}
+  zyreeconomy.admin: {default: false, children: {astereconomy.admin: true}}
+  zyreeconomy.points.others: {default: false, children: {astereconomy.points.others: true}}
+  zyreeconomy.points.admin: {default: false, children: {astereconomy.points.admin: true}}
