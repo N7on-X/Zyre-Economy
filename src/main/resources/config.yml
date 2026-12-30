@@ -5,11 +5,54 @@ economy:
   starting-balance: 500.0
   maximum-balance: 1000000000.0
   minimum-payment: 1.0
+  # Taken from the sender on top of the payment
   payment-tax-percent: 2.0
+  # Payments this large need /pay confirm. 0 turns it off.
+  confirm-payments-from: 100000.0
 
 points:
   symbol: '✦'
   starting-balance: 0
   maximum-balance: 1000000000
 
+# Players per /baltop page. The ranking updates every 30 seconds.
 leaderboard-size: 10
+
+# /eco history shows payments and admin changes. 0 keeps them forever.
+keep-history-days: 60
+
+# Text accepts MiniMessage (<gradient:#38bdf8:#818cf8>), &a codes and &#rrggbb.
+messages:
+  prefix: "<gradient:#34d399:#10b981><bold>ECONOMY</bold></gradient> <dark_gray>» "
+  no-permission: "<red>You don't have permission."
+  player-only: "<red>Name a player."
+  unknown-player: "<red>Nobody called <white>%player%<red> has played here."
+  invalid-amount: "<red>Enter an amount like <white>500<red>, <white>1.5k<red> or <white>2m<red>."
+  balance: "<white>%player% <gray>has <green>%amount%"
+  points: "<white>%player% <gray>has <light_purple>%amount%"
+  usage-pay: "<gray>Usage: <white>/pay (player) (amount)"
+  usage-eco: "<gray>Usage: <white>/eco (give|take|set|reset|history) (player) (amount)<gray> or <white>/eco reload"
+  usage-points: "<gray>Usage: <white>/pointadmin (give|take|set|reset|history) (player) (amount)"
+  pay-self: "<red>You can't pay yourself."
+  minimum-payment: "<red>The smallest payment is <white>%amount%<red>."
+  payments-blocked: "<white>%player% <red>is not accepting payments."
+  payments-on: "<green>Players can pay you again."
+  payments-off: "<yellow>Players can no longer pay you."
+  confirm-payment: "<yellow>Pay <white>%player% <green>%amount%<yellow>? <click:run_command:'/pay confirm'><hover:show_text:'<green>Send it'><green><bold>[CONFIRM]</bold></hover></click> <gray>or type /pay confirm"
+  nothing-to-confirm: "<red>There is nothing to confirm."
+  not-enough: "<red>You need <white>%amount%<red> for this, including tax."
+  target-not-enough: "<white>%player% <red>doesn't have that much."
+  receiver-full: "<white>%player% <red>has reached the highest balance allowed."
+  paid: "<gray>You paid <white>%player% <green>%amount%"
+  paid-tax: "<gray>You paid <white>%player% <green>%amount% <dark_gray>(tax %tax%)"
+  received: "<white>%player% <gray>paid you <green>%amount%"
+  updated: "<white>%player% <gray>now has <green>%amount%"
+  reloaded: "<green>Reloaded."
+  top-header: "<gradient:#34d399:#10b981><bold>Richest players</bold></gradient> <dark_gray>(%page%/%pages%)"
+  top-line-1: "<gold><bold>#1</bold> <white>%player% <dark_gray>• <green>%amount%"
+  top-line-2: "<#c0c0c0><bold>#2</bold> <white>%player% <dark_gray>• <green>%amount%"
+  top-line-3: "<#cd7f32><bold>#3</bold> <white>%player% <dark_gray>• <green>%amount%"
+  top-line: "<gray>#%rank% <white>%player% <dark_gray>• <green>%amount%"
+  top-you: "<gray>You are <white>#%rank%"
+  history-header: "<gradient:#34d399:#10b981><bold>History</bold></gradient> <gray>of <white>%player%"
+  history-line: "<dark_gray>%time% <gray>%text%"
